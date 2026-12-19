@@ -21,7 +21,7 @@ Or add the tap once and use the short names:
 
 ```sh
 brew tap duanemay/tap
-brew install chatgpt-cli logmerge
+brew install chatgpt-cli logmerge duanemay/tap/hr
 ```
 
 **hr needs the full name** (`duanemay/tap/hr`): Homebrew's own catalog has an unrelated `hr`
