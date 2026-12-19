@@ -1,23 +1,36 @@
-# Duane's Homebrew Taps
+# Duane's Homebrew Tap
 
-This a [brew](https://github.com/Homebrew/brew) [tap](https://docs.brew.sh/Taps) repository containing a collection of "formulae" for duanemay's projects.
-The brew tap command adds more repositories to the list of formulae that Homebrew tracks, updates, and installs from.
+A [Homebrew](https://brew.sh) [tap](https://docs.brew.sh/Taps) for duanemay's command-line tools.
+Each one is built and published here by [GoReleaser](https://goreleaser.com) when its project makes a release.
+
+## What you can install
+
+| Tool | What it does | Install |
+|---|---|---|
+| [chatgpt-cli](https://github.com/duanemay/chatgpt-cli) | Chat with ChatGPT, make images and speech, transcribe audio, from the terminal | `brew install duanemay/tap/chatgpt-cli` |
+| [hr](https://github.com/duanemay/humanReadable) | Turn numbers in text into human-readable sizes: `ls -l \| hr -c 5` shows 1.5K instead of 1536 | `brew install duanemay/tap/hr` |
+| [logmerge](https://github.com/duanemay/logmerge) | Merge log files into one stream, ordered by the timestamp on each line; finds each file's date format by itself | `brew install duanemay/tap/logmerge` |
+
+All three run on macOS with Apple Silicon and on Linux (amd64 and arm64).
 
 ## Usage
 
-First, add this tap to your Homebrew. 
+Install any tool by its full name, as in the table. Homebrew adds the tap the first time.
 
-    brew tap duanemay/tap
+Or add the tap once and use the short names:
 
-Now you will be able to install formula as if they were in the canonical Homebrew repository.
-Whenever a brew install foo command is issued, brew selects which formula to use by searching in the following order:
+```sh
+brew tap duanemay/tap
+brew install chatgpt-cli logmerge
+```
 
-* core formulae
-* other taps
+**hr needs the full name** (`duanemay/tap/hr`): Homebrew's own catalog has an unrelated `hr`
+that draws a line across the terminal, and the short name installs that one.
 
+Update with `brew upgrade`. Remove with `brew uninstall <tool>`.
 
-    brew install --cask chatgpt-cli
+## Notes
 
-If you need a formula to be installed from a particular tap, you can use fully qualified names to refer to them.
-
-    brew install --cask duanemay/tap/chatgpt-cli
+- The tools are casks with unsigned binaries. On macOS the install clears the quarantine flag,
+  so they run without a Gatekeeper prompt.
+- Don't edit the files in `Casks/` by hand: each release overwrites them.
